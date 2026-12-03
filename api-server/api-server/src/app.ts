@@ -3,9 +3,9 @@ import cookieParser from "cookie-parser";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import pinoHttp from "pino-http";
-import router from "./routes";
-import { logger } from "./lib/logger";
-import { HttpError } from "./lib/errors";
+import router from "./routes/index.js";
+import { logger } from "./lib/logger.js";
+import { HttpError } from "./lib/errors.js";
 
 const app: Express = express();
 const frontendPath = fileURLToPath(new URL("../public/index.html", import.meta.url));

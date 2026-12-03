@@ -1,7 +1,7 @@
 import { Router, type IRouter } from "express";
-import authRouter from "./auth";
-import healthRouter from "./health";
-import partiesRouter from "./parties";
+import authRouter from "./auth.js";
+import healthRouter from "./health.js";
+import partiesRouter from "./parties.js";
 
 const router: IRouter = Router();
 
