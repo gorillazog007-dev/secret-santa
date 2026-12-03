@@ -1,0 +1,2601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A little place to organize your Secret Santa, share gift ideas, and keep the surprise private."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#eef7ff" />
+    <meta name="app-base" content="/" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='16' fill='%23c63b4d'/%3E%3Cpath d='M10 21h28v18H10zM8 15h32v6H8zM24 15v24M24 15h-6a4 4 0 1 1 4-4v4Zm0 0h6a4 4 0 1 0-4-4v4Z' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4'/%3E%3C/svg%3E" />
+    <title>Little Secret — Secret Santa</title>
+    <style>
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #20342f;
+  background: #f7f3eb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --paper: #f7f3eb;
+  --paper-light: #fffdf8;
+  --ink: #20342f;
+  --muted: #737d75;
+  --line: #ddd8cb;
+  --green: #2b705d;
+  --green-dark: #205947;
+  --green-wash: #e7efe9;
+  --apricot: #e6ab8f;
+  --apricot-wash: #f8ebe3;
+  --yellow-wash: #f3e8c7;
+  --red: #9e4d3d;
+  --shadow: 0 18px 50px rgba(56, 59, 43, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--paper);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(230, 171, 143, 0.16), transparent 34rem),
+    radial-gradient(ellipse at 94% 28%, rgba(43, 112, 93, 0.075), transparent 34rem),
+    var(--paper);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.page-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  width: min(1120px, calc(100% - 48px));
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: 82px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--green);
+  color: white;
+}
+
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-name {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.account-name::first-letter {
+  text-transform: uppercase;
+}
+
+.app-main {
+  width: min(1120px, calc(100% - 48px));
+  flex: 1;
+  margin: 0 auto;
+}
+
+.site-footer {
+  min-height: 58px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.auth-layout {
+  display: grid;
+  min-height: min(780px, calc(100vh - 140px));
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(48px, 8vw, 112px);
+  padding: 32px 24px 56px;
+}
+
+.welcome-copy {
+  max-width: 590px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.welcome-copy .eyebrow {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(255, 253, 248, 0.7);
+}
+
+.welcome-copy h1 {
+  margin: 18px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(58px, 8vw, 102px);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.91;
+}
+
+.welcome-copy h1 em {
+  color: var(--green);
+  font-weight: 400;
+}
+
+.welcome-description {
+  max-width: 430px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.welcome-note {
+  margin: 36px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panel {
+  border: 1px solid rgba(177, 170, 151, 0.53);
+  border-radius: 24px;
+  background: rgba(255, 253, 248, 0.86);
+  box-shadow: var(--shadow);
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 450px;
+  justify-self: end;
+  padding: clamp(22px, 4vw, 34px);
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 28px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #eeeae0;
+}
+
+.mode-button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mode-button.is-selected {
+  background: var(--paper-light);
+  color: var(--ink);
+  box-shadow: 0 2px 7px rgba(34, 43, 36, 0.08);
+}
+
+.serif-heading {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.auth-panel h2 {
+  font-size: 34px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.auth-panel > .muted {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.form-stack {
+  display: grid;
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.field-label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.text-field {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #d6d1c6;
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
+  font-size: 14px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.text-field::placeholder,
+.idea-title::placeholder,
+.idea-url::placeholder {
+  color: #969a91;
+}
+
+.text-field:focus,
+.idea-title:focus,
+.idea-url:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(43, 112, 93, 0.12);
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.safety-note {
+  margin: 0;
+  padding: 13px 14px;
+  border: 1px solid rgba(195, 132, 103, 0.25);
+  border-radius: 14px;
+  background: var(--apricot-wash);
+  color: #5c554e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.button-primary {
+  background: var(--green);
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.button-secondary {
+  border-color: var(--line);
+  background: rgba(255, 253, 248, 0.76);
+  color: var(--ink);
+}
+
+.button-secondary:hover:not(:disabled) {
+  border-color: rgba(43, 112, 93, 0.45);
+  background: white;
+}
+
+.button-wide {
+  width: 100%;
+}
+
+.button-small {
+  min-height: 38px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.auth-footnote {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.dashboard-view,
+.party-view {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 45px 0 70px;
+}
+
+.dashboard-heading,
+.party-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.dashboard-title {
+  font-size: clamp(46px, 7vw, 68px);
+}
+
+.dashboard-heading .muted {
+  margin: 10px 0 0;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.invite-panel {
+  max-width: 750px;
+  margin: 0 0 30px;
+  padding: 22px;
+}
+
+.invite-panel-heading,
+.panel-title-row,
+.readiness-heading,
+.ticket-submit-row,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.invite-panel-heading {
+  margin-bottom: 17px;
+}
+
+.invite-panel-heading h2,
+.panel-title-row h2 {
+  font-size: 25px;
+}
+
+.invite-panel-heading .muted,
+.panel-title-row .muted {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.icon-button:hover {
+  background: var(--green-wash);
+  color: var(--green);
+}
+
+.inline-form {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 220px) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.inline-form[data-form="join-party"] {
+  grid-template-columns: minmax(180px, 1fr) auto;
+}
+
+.member-limit-field {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.member-limit-field .text-field {
+  font-weight: 400;
+}
+
+.section-heading {
+  margin-bottom: 13px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.small-count {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.group-list {
+  display: grid;
+  gap: 11px;
+}
+
+.group-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid rgba(177, 170, 151, 0.45);
+  border-radius: 17px;
+  background: rgba(255, 253, 248, 0.73);
+  text-decoration: none;
+  transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.group-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(43, 112, 93, 0.4);
+  box-shadow: 0 10px 28px rgba(56, 59, 43, 0.07);
+}
+
+.group-mark,
+.empty-mark {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--green-wash);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.group-copy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.group-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-name {
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-meta {
+  font-size: 11px;
+}
+
+.role-chip,
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: var(--yellow-wash);
+  color: #665936;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.group-status {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.group-status.is-drawn,
+.status-chip.is-drawn {
+  background: var(--green-wash);
+  color: var(--green-dark);
+}
+
+.group-arrow {
+  color: var(--muted);
+  font-size: 20px;
+  transition: transform 140ms ease;
+}
+
+.group-card:hover .group-arrow {
+  transform: translateX(3px);
+  color: var(--green);
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  padding: 43px 24px;
+  border: 1px solid rgba(177, 170, 151, 0.45);
+  border-radius: 20px;
+  background: rgba(255, 253, 248, 0.65);
+  text-align: center;
+}
+
+.empty-state .empty-mark {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 17px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.empty-state h2 {
+  font-size: 29px;
+}
+
+.empty-state > .muted {
+  max-width: 390px;
+  margin: 9px 0 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.privacy-note {
+  margin: 22px 0 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(43, 112, 93, 0.16);
+  border-radius: 14px;
+  background: rgba(231, 239, 233, 0.55);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.party-view {
+  padding-top: 28px;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--green);
+}
+
+.party-heading {
+  align-items: end;
+  margin-bottom: 27px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 11px;
+}
+
+.party-title {
+  font-size: clamp(42px, 6vw, 60px);
+}
+
+.party-heading .muted {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.invite-code {
+  display: flex;
+  min-width: 190px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper-light);
+  cursor: pointer;
+  text-align: left;
+}
+
+.invite-code > span:last-child {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.invite-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.code-value,
+.code-input {
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.13em;
+}
+
+.party-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: 17px;
+}
+
+.guest-panel,
+.ticket-panel {
+  padding: 21px;
+}
+
+.panel-title-row {
+  align-items: start;
+}
+
+.member-list,
+.recipient-list {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 13px;
+  background: rgba(247, 243, 235, 0.77);
+}
+
+.member-avatar {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-wash);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.member-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.member-copy strong {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.member-copy .muted {
+  font-size: 10px;
+}
+
+.member-check {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: #9b9c92;
+  font-size: 12px;
+}
+
+.member-check.is-ready {
+  border-color: transparent;
+  background: var(--green-wash);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.readiness-box {
+  margin-top: 16px;
+  padding: 13px;
+  border: 1px dashed #d2ccbd;
+  border-radius: 13px;
+}
+
+.readiness-heading {
+  margin-bottom: 9px;
+  font-size: 11px;
+}
+
+.progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e8e3d8;
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 250ms ease;
+}
+
+.readiness-box > .muted {
+  margin: 9px 0 0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ticket-stamp {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--yellow-wash);
+  color: #6c5c32;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.ticket-form {
+  margin-top: 19px;
+}
+
+.wishlist-fieldset {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.idea-card {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(177, 170, 151, 0.45);
+  border-radius: 13px;
+  background: rgba(247, 243, 235, 0.55);
+}
+
+.idea-number {
+  padding-top: 5px;
+  color: var(--green);
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.idea-fields {
+  display: grid;
+  gap: 6px;
+}
+
+.idea-title,
+.idea-url {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+}
+
+.idea-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.idea-url {
+  font-size: 11px;
+}
+
+.ticket-submit-row {
+  margin-top: 14px;
+}
+
+.ticket-status {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.draw-panel {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.draw-panel h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.draw-panel .muted,
+.waiting-note {
+  margin: 7px 0 12px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.draw-panel .button {
+  margin-top: 1px;
+}
+
+.recipient-panel h2 {
+  max-width: 510px;
+  font-size: clamp(34px, 5vw, 46px);
+}
+
+.recipient-panel h2 em {
+  color: var(--green);
+}
+
+.recipient-panel > .muted {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.recipient-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid rgba(177, 170, 151, 0.45);
+  border-radius: 13px;
+  background: rgba(247, 243, 235, 0.55);
+}
+
+.recipient-item strong {
+  font-size: 13px;
+}
+
+.gift-link {
+  display: block;
+  width: fit-content;
+  margin-top: 5px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.success-message {
+  margin: 11px 0 0;
+  color: var(--green-dark);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.form-error {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(158, 77, 61, 0.2);
+  border-radius: 10px;
+  background: rgba(158, 77, 61, 0.06);
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.loading-message,
+.error-state {
+  padding: 60px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.error-state h1 {
+  color: var(--ink);
+  font-size: 42px;
+}
+
+.error-state .muted {
+  margin: 12px 0 22px;
+  font-size: 13px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(43, 112, 93, 0.45);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .site-header,
+  .app-main,
+  .site-footer {
+    width: min(100% - 32px, 620px);
+  }
+
+  .site-header {
+    min-height: 70px;
+  }
+
+  .auth-layout {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 38px 0 46px;
+  }
+
+  .welcome-copy {
+    text-align: center;
+  }
+
+  .welcome-copy h1 {
+    font-size: clamp(54px, 13vw, 78px);
+  }
+
+  .welcome-description {
+    margin-inline: auto;
+    font-size: 15px;
+  }
+
+  .welcome-note {
+    margin-top: 20px;
+  }
+
+  .auth-panel {
+    justify-self: center;
+  }
+
+  .dashboard-view,
+  .party-view {
+    padding-top: 33px;
+  }
+
+  .dashboard-heading,
+  .party-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .party-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .invite-code {
+    width: min(100%, 260px);
+  }
+
+  .inline-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .inline-form > .text-field:first-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .inline-form > .button {
+    grid-column: 1 / -1;
+  }
+
+  .inline-form[data-form="join-party"] {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-form[data-form="join-party"] > .button {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header,
+  .app-main,
+  .site-footer {
+    width: calc(100% - 28px);
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .account-name {
+    display: none;
+  }
+
+  .site-footer {
+    align-items: start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding-block: 12px;
+  }
+
+  .auth-panel,
+  .guest-panel,
+  .ticket-panel {
+    padding: 18px;
+  }
+
+  .button-row {
+    width: 100%;
+  }
+
+  .button-row .button {
+    flex: 1 1 auto;
+  }
+
+  .group-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 11px;
+    padding: 13px;
+  }
+
+  .group-status {
+    display: none;
+  }
+
+  .group-name {
+    font-size: 17px;
+  }
+
+  .ticket-submit-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ticket-submit-row .button {
+    width: 100%;
+  }
+
+  .member-limit-field {
+    grid-column: 1 / -1;
+  }
+
+  .inline-form .text-field:first-of-type {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* A brighter North Pole palette for the whole exchange. */
+:root {
+  --paper: #eef7ff;
+  --paper-light: #ffffff;
+  --ink: #233850;
+  --muted: #687b90;
+  --line: #d2e0ef;
+  --green: #247052;
+  --green-dark: #18583f;
+  --green-wash: #e2f2e9;
+  --yellow-wash: #fff2ce;
+  --red: #b42e43;
+  --santa-red: #c63b4d;
+  --santa-red-dark: #a92b3d;
+  --sky-blue: #d9f0ff;
+  --gold: #f5c45f;
+  --shadow: 0 18px 46px rgba(46, 85, 119, 0.12);
+}
+
+body {
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 5% 4%, rgba(255, 255, 255, 0.9), transparent 30rem),
+    radial-gradient(ellipse at 95% 20%, rgba(198, 229, 250, 0.65), transparent 32rem),
+    linear-gradient(180deg, #f7fbff, var(--paper));
+}
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px dashed rgba(118, 158, 187, 0.28);
+}
+
+.brand {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.brand-mark {
+  background: var(--santa-red);
+  box-shadow: 0 4px 0 #9e293a;
+}
+
+.welcome-copy h1 {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.98;
+}
+
+.welcome-copy h1 em {
+  color: var(--santa-red);
+}
+
+.serif-heading,
+.group-name {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.panel {
+  border-color: rgba(143, 176, 201, 0.58);
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: 0 15px 38px rgba(54, 95, 128, 0.11);
+}
+
+.auth-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-panel::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 7px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--santa-red) 0 12px,
+    #fff 12px 24px
+  );
+  content: "";
+}
+
+.button-primary {
+  background: var(--santa-red);
+  box-shadow: 0 3px 0 #992b3a;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--santa-red-dark);
+}
+
+.button-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #992b3a;
+}
+
+.mode-switch {
+  background: #eaf2fa;
+}
+
+.mode-button.is-selected {
+  color: var(--santa-red-dark);
+}
+
+.group-card,
+.empty-state {
+  border-color: rgba(143, 176, 201, 0.5);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.role-chip {
+  background: #ffedc5;
+  color: #875a18;
+}
+
+.status-chip {
+  background: #e7f0fa;
+  color: #536c84;
+}
+
+.idea-card,
+.member-row,
+.recipient-item {
+  border-color: rgba(143, 176, 201, 0.35);
+  background: #f6fbff;
+}
+
+.invite-code {
+  border-color: #cedfec;
+  background: #fff;
+}
+
+.winter-art-slot {
+  width: 100%;
+}
+
+.winter-art-auth {
+  max-width: 650px;
+  margin-top: 22px;
+}
+
+.winter-art-dashboard {
+  margin: -12px 0 25px;
+}
+
+.winter-art-party {
+  margin: -12px 0 23px;
+}
+
+.winter-scene {
+  overflow: hidden;
+  margin: 0;
+  border: 4px solid rgba(255, 255, 255, 0.88);
+  border-radius: 26px;
+  background: #173653;
+  box-shadow:
+    0 7px 0 rgba(75, 127, 166, 0.16),
+    0 17px 35px rgba(40, 76, 107, 0.18);
+}
+
+.winter-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sleigh-team {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sleigh-bob 3.6s ease-in-out infinite;
+}
+
+.sky-stars {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-glow 2.8s ease-in-out infinite alternate;
+}
+
+.christmas-tree circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ornament-twinkle 2.3s ease-in-out infinite alternate;
+}
+
+.christmas-tree circle:nth-of-type(even) {
+  animation-delay: 0.8s;
+}
+
+.snowfall {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall::before,
+.snowfall::after {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    4vw 9vh 0 0 rgba(255, 255, 255, 0.8),
+    9vw 46vh 0 1px rgba(255, 255, 255, 0.7),
+    13vw 72vh 0 -1px rgba(255, 255, 255, 0.8),
+    19vw 20vh 0 1px rgba(255, 255, 255, 0.75),
+    23vw 87vh 0 0 rgba(255, 255, 255, 0.9),
+    28vw 34vh 0 -1px rgba(255, 255, 255, 0.75),
+    33vw 62vh 0 1px rgba(255, 255, 255, 0.75),
+    39vw 13vh 0 0 rgba(255, 255, 255, 0.85),
+    44vw 78vh 0 -1px rgba(255, 255, 255, 0.8),
+    49vw 51vh 0 1px rgba(255, 255, 255, 0.65),
+    54vw 26vh 0 0 rgba(255, 255, 255, 0.85),
+    59vw 91vh 0 -1px rgba(255, 255, 255, 0.8),
+    64vw 44vh 0 1px rgba(255, 255, 255, 0.75),
+    69vw 8vh 0 0 rgba(255, 255, 255, 0.9),
+    74vw 68vh 0 -1px rgba(255, 255, 255, 0.75),
+    79vw 31vh 0 1px rgba(255, 255, 255, 0.7),
+    84vw 83vh 0 0 rgba(255, 255, 255, 0.85),
+    89vw 56vh 0 -1px rgba(255, 255, 255, 0.85),
+    95vw 19vh 0 1px rgba(255, 255, 255, 0.7);
+  content: "";
+  opacity: 0.78;
+  animation: falling-snow 18s linear infinite;
+}
+
+.snowfall::after {
+  width: 3px;
+  height: 3px;
+  box-shadow:
+    2vw 60vh 0 0 rgba(255, 255, 255, 0.8),
+    7vw 28vh 0 0 rgba(255, 255, 255, 0.8),
+    16vw 94vh 0 1px rgba(255, 255, 255, 0.75),
+    25vw 55vh 0 0 rgba(255, 255, 255, 0.8),
+    31vw 4vh 0 1px rgba(255, 255, 255, 0.7),
+    37vw 82vh 0 0 rgba(255, 255, 255, 0.85),
+    46vw 39vh 0 1px rgba(255, 255, 255, 0.75),
+    52vw 70vh 0 0 rgba(255, 255, 255, 0.8),
+    61vw 17vh 0 1px rgba(255, 255, 255, 0.75),
+    67vw 97vh 0 0 rgba(255, 255, 255, 0.8),
+    76vw 48vh 0 1px rgba(255, 255, 255, 0.75),
+    82vw 12vh 0 0 rgba(255, 255, 255, 0.85),
+    92vw 75vh 0 1px rgba(255, 255, 255, 0.75),
+    98vw 36vh 0 0 rgba(255, 255, 255, 0.85);
+  opacity: 0.58;
+  animation-duration: 25s;
+  animation-delay: -12s;
+}
+
+@keyframes falling-snow {
+  to {
+    transform: translate3d(4vw, 110vh, 0) rotate(28deg);
+  }
+}
+
+@keyframes sleigh-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes star-glow {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ornament-twinkle {
+  from {
+    filter: brightness(0.92);
+  }
+  to {
+    filter: brightness(1.35);
+  }
+}
+
+@media (max-width: 760px) {
+  .winter-art-auth {
+    margin-top: 18px;
+  }
+
+  .winter-art-dashboard,
+  .winter-art-party {
+    margin: 0 0 19px;
+  }
+
+  .winter-scene {
+    border-width: 3px;
+    border-radius: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall,
+  .sleigh-team,
+  .sky-stars,
+  .christmas-tree circle {
+    animation: none !important;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" data-app-route="/" aria-label="Little Secret home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 10h15v10h-15zM3.5 7h17v3h-17zM12 7v13M12 7H8.8a2.2 2.2 0 1 1 2.2-2.2V7Zm0 0h3.2a2.2 2.2 0 1 0-2.2-2.2V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>little secret</span>
+        </a>
+        <div id="account-actions" class="account-actions"></div>
+      </header>
+
+      <main id="app" class="app-main" aria-live="polite">
+        <p class="loading-message">Getting your exchange ready…</p>
+      </main>
+
+      <footer class="site-footer">
+        <span>A small place for a little holiday magic.</span>
+        <span>Wishlists stay private until the draw.</span>
+      </footer>
+    </div>
+
+    <div class="snowfall" aria-hidden="true"></div>
+
+    <template id="winter-scene-template">
+      <figure class="winter-scene">
+        <svg class="winter-illustration" viewBox="0 0 920 300" role="img" aria-label="Santa and reindeer flying over a snowy town with a Christmas tree">
+          <defs>
+            <linearGradient id="winter-sky-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#14304f" />
+              <stop offset="1" stop-color="#397b9a" />
+            </linearGradient>
+            <linearGradient id="snow-hill-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset="1" stop-color="#cbe8f3" />
+            </linearGradient>
+          </defs>
+          <rect width="920" height="300" rx="24" fill="url(#winter-sky-gradient)" />
+          <circle cx="737" cy="67" r="30" fill="#ffe7a0" opacity=".95" />
+          <circle cx="748" cy="58" r="30" fill="#193858" />
+
+          <g class="sky-stars" fill="#fff4ca">
+            <circle cx="55" cy="48" r="2.5" /><circle cx="115" cy="93" r="1.7" />
+            <circle cx="177" cy="41" r="2" /><circle cx="400" cy="42" r="2.2" />
+            <circle cx="574" cy="48" r="1.7" /><circle cx="676" cy="111" r="2" />
+            <circle cx="833" cy="45" r="2.2" /><circle cx="872" cy="102" r="1.7" />
+            <path d="M104 134v12m-6-6h12M650 32v12m-6-6h12M540 111v10m-5-5h10" stroke="#fff4ca" stroke-width="2" stroke-linecap="round" />
+          </g>
+
+          <g fill="#22496a">
+            <path d="M0 194h72v-43h22v16h39v-56h19v15h32v68h50v-36h31v25h37v-57h18v18h37v50h28v-75h23v14h42v61h44v-42h21v13h35v29h44v-57h25v18h37v39h42v-81h23v16h39v65h38v-42h27v24h41v-30h39v48H0z" />
+          </g>
+          <g fill="#193a5a">
+            <path d="M0 214h54v-31h39v31h49v-57h27v57h67v-39h42v39h54v-67h31v67h50v-40h35v40h65v-57h24v57h43v-36h40v36h62v-57h32v57h40v-42h31v42h76v-29h48v29h75v86H0z" />
+          </g>
+          <g class="city-windows" fill="#ffd982">
+            <rect x="57" y="194" width="7" height="10" rx="2" /><rect x="76" y="194" width="7" height="10" rx="2" />
+            <rect x="158" y="175" width="8" height="11" rx="2" /><rect x="177" y="175" width="8" height="11" rx="2" />
+            <rect x="238" y="187" width="8" height="11" rx="2" /><rect x="258" y="187" width="8" height="11" rx="2" />
+            <rect x="335" y="167" width="8" height="11" rx="2" /><rect x="355" y="167" width="8" height="11" rx="2" />
+            <rect x="445" y="179" width="8" height="11" rx="2" /><rect x="464" y="179" width="8" height="11" rx="2" />
+            <rect x="550" y="171" width="8" height="11" rx="2" /><rect x="570" y="171" width="8" height="11" rx="2" />
+            <rect x="659" y="179" width="8" height="11" rx="2" /><rect x="679" y="179" width="8" height="11" rx="2" />
+            <rect x="790" y="176" width="8" height="11" rx="2" /><rect x="810" y="176" width="8" height="11" rx="2" />
+          </g>
+
+          <g class="sleigh-team">
+            <g transform="translate(220 97)">
+              <ellipse cx="22" cy="21" rx="28" ry="11" fill="#a7633c" />
+              <path d="M38 21c9-8 12-22 17-24 6-3 13 0 15 6 2 6-3 11-10 12l-7 3-7 12" fill="#a7633c" />
+              <ellipse cx="65" cy="5" rx="12" ry="9" fill="#b9784b" />
+              <ellipse cx="75" cy="8" rx="7" ry="4.5" fill="#b9784b" />
+              <circle cx="78" cy="7" r="2.7" fill="#d93741" />
+              <circle cx="67" cy="3" r="1.6" fill="#20334b" />
+              <path d="M59-3 54-17l-8-6m8 6 8-10m-1 22-2-12-7-8m7 8 8-8" fill="none" stroke="#e9c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 28-4 43m17-13-2 16m28-17 7 15m-4-24 15 10" fill="none" stroke="#8c4c32" stroke-width="4" stroke-linecap="round" />
+              <path d="M-2 42h8m5 4h8m25 0h8m-1-16h10" stroke="#f4d38a" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M-2 17h72" stroke="#f1c96f" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="50" cy="17" r="3.5" fill="#f5cf6d" />
+            </g>
+
+            <g transform="translate(332 112) scale(.76)">
+              <ellipse cx="22" cy="21" rx="28" ry="11" fill="#ba7748" />
+              <path d="M38 21c9-8 12-22 17-24 6-3 13 0 15 6 2 6-3 11-10 12l-7 3-7 12" fill="#ba7748" />
+              <ellipse cx="65" cy="5" rx="12" ry="9" fill="#c98855" />
+              <ellipse cx="75" cy="8" rx="7" ry="4.5" fill="#c98855" />
+              <circle cx="78" cy="7" r="2.7" fill="#d93741" />
+              <circle cx="67" cy="3" r="1.6" fill="#20334b" />
+              <path d="M59-3 54-17l-8-6m8 6 8-10m-1 22-2-12-7-8m7 8 8-8" fill="none" stroke="#e9c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 28-4 43m17-13-2 16m28-17 7 15m-4-24 15 10" fill="none" stroke="#975633" stroke-width="4" stroke-linecap="round" />
+              <path d="M-2 17h72" stroke="#f1c96f" stroke-width="2" stroke-dasharray="4 4" />
+            </g>
+
+            <path d="M401 131c28 4 40 2 66-3m-83-18c30 2 49 7 70 18" fill="none" stroke="#f1c96f" stroke-width="2.4" />
+            <path d="M454 125c10-20 27-30 56-24l39 6 22 24-25 12h-65c-16 0-25-7-27-18Z" fill="#c83b48" stroke="#f0c66f" stroke-width="3" stroke-linejoin="round" />
+            <path d="M466 141c-4 13 9 20 28 18m-28-18c-4 16 14 22 34 20" fill="none" stroke="#f0c66f" stroke-width="3" stroke-linecap="round" />
+            <path d="M481 103c1-12 11-20 25-18l18 6-6 24-29 2Z" fill="#b93242" />
+            <circle cx="505" cy="91" r="13" fill="#f0bf98" />
+            <path d="M495 94c2 12 16 17 25 8-2 15-20 20-30 8l-5-11Z" fill="#fff8e8" />
+            <path d="M490 88c-2-13 8-22 22-21l11 3-2 10-15-4-7 14Z" fill="#cf3545" />
+            <path d="M496 69c8-9 18-9 27-4l9 8-9 7-9-6-13 4Z" fill="#ef5961" />
+            <circle cx="520" cy="70" r="6" fill="#fff8e8" />
+            <path d="M528 93c9-6 16-5 20 1" fill="none" stroke="#f0bf98" stroke-width="7" stroke-linecap="round" />
+            <circle cx="552" cy="94" r="5" fill="#fff8e8" />
+            <path d="M540 125c-5 8-4 15 3 19" fill="none" stroke="#f8e8b8" stroke-width="3" stroke-linecap="round" />
+            <circle cx="540" cy="143" r="4" fill="#f4d471" />
+          </g>
+
+          <g class="christmas-tree" transform="translate(785 133)">
+            <path d="m0-30 8 15 17 3-12 11 3 17-16-8-16 8 3-17-12-11 17-3Z" fill="#ffd46d" />
+            <path d="M0-10-34 35h20l-28 34h28L-48 111h96L20 69h28L20 35h18Z" fill="#16805e" />
+            <path d="M0-8-24 37h15L-29 69h18l-23 38h68L11 69h18L9 37h15Z" fill="#21936a" />
+            <rect x="-8" y="107" width="16" height="27" rx="3" fill="#87553b" />
+            <circle cx="-16" cy="51" r="4" fill="#f2ca61" />
+            <circle cx="12" cy="38" r="4" fill="#e74c59" />
+            <circle cx="1" cy="74" r="4" fill="#f2ca61" />
+            <circle cx="22" cy="88" r="4" fill="#e74c59" />
+          </g>
+
+          <path d="M0 251c90-18 170-12 244 0s152 7 234-1 162-12 238-1 134 10 204-3v54H0Z" fill="url(#snow-hill-gradient)" />
+          <path d="M0 271c113-12 202 4 316 0s187-14 295-5 202 15 309 2v32H0Z" fill="#fffdf8" opacity=".88" />
+          <g fill="#fff" opacity=".85">
+            <circle cx="53" cy="247" r="3" /><circle cx="134" cy="264" r="2.5" />
+            <circle cx="201" cy="246" r="2" /><circle cx="605" cy="253" r="3" />
+            <circle cx="700" cy="262" r="2" /><circle cx="861" cy="246" r="3" />
+          </g>
+        </svg>
+      </figure>
+    </template>
+
+    <template id="auth-template">
+      <section class="auth-layout">
+        <div class="welcome-copy">
+          <p class="eyebrow">Your very unofficial holiday tradition</p>
+          <h1>Good gifts.<br /><em>No guessing.</em></h1>
+          <p class="welcome-description">
+            Gather your people, share three gift ideas, and keep the surprise where it belongs.
+          </p>
+          <p class="welcome-note">Just your favorite people. No fuss.</p>
+          <div class="winter-art-slot winter-art-auth" data-role="winter-art"></div>
+        </div>
+
+        <section class="panel auth-panel" aria-labelledby="auth-heading">
+          <div class="mode-switch" role="group" aria-label="Account options">
+            <button class="mode-button is-selected" type="button" data-action="auth-mode" data-mode="signup">
+              Make an account
+            </button>
+            <button class="mode-button" type="button" data-action="auth-mode" data-mode="login">
+              Sign in
+            </button>
+          </div>
+          <h2 id="auth-heading" class="serif-heading">Come on in.</h2>
+          <p class="muted" data-role="auth-description">Pick a username and get your group started.</p>
+          <form class="form-stack" data-form="auth">
+            <label class="field-label">
+              Username
+              <input
+                class="text-field"
+                name="username"
+                type="text"
+                autocomplete="username"
+                minlength="3"
+                maxlength="24"
+                pattern="[A-Za-z0-9_]+"
+                placeholder="something you’ll remember"
+                required
+                data-testid="input-username"
+              />
+              <span class="field-hint">3–24 characters: letters, numbers, or underscores.</span>
+            </label>
+            <label class="field-label">
+              Password
+              <input
+                class="text-field"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="6"
+                maxlength="72"
+                placeholder="at least 6 characters"
+                required
+                data-testid="input-password"
+              />
+            </label>
+            <p class="safety-note" data-role="password-warning">
+              <strong>Password safety:</strong> make up a silly throwaway password for this little app.
+              Do not reuse one you use anywhere important.
+            </p>
+            <p class="form-error" data-role="auth-error" role="alert" hidden></p>
+            <button class="button button-primary button-wide" type="submit" data-testid="button-auth-submit">
+              Create my account
+            </button>
+          </form>
+          <p class="auth-footnote">A simple account, just for this exchange.</p>
+        </section>
+      </section>
+    </template>
+
+    <template id="dashboard-template">
+      <section class="dashboard-view">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">Your holiday corner</p>
+            <h1 class="serif-heading dashboard-title" data-role="greeting">Hi there.</h1>
+            <p class="muted">Pick up where the wrapping paper starts.</p>
+          </div>
+          <div class="button-row">
+            <button class="button button-secondary" type="button" data-action="open-join">
+              Join with code
+            </button>
+            <button class="button button-primary" type="button" data-action="open-create">
+              Start a group
+            </button>
+          </div>
+        </div>
+
+        <div class="winter-art-slot winter-art-dashboard" data-role="winter-art"></div>
+
+        <section class="panel invite-panel" data-role="group-panel" hidden>
+          <div class="invite-panel-heading">
+            <div>
+              <h2 class="serif-heading" data-role="panel-title">Start your exchange</h2>
+              <p class="muted" data-role="panel-description">You’ll be the organizer. Invite everyone with the code.</p>
+            </div>
+            <button class="icon-button" type="button" data-action="close-panel" aria-label="Close">×</button>
+          </div>
+          <form class="inline-form" data-form="create-party">
+            <label class="visually-hidden" for="party-name">Group name</label>
+            <input class="text-field" id="party-name" name="name" minlength="2" maxlength="64" placeholder="The Pine Street exchange" required data-testid="input-party-name" />
+            <label class="member-limit-field" for="member-limit">
+              <span>Total people, including you</span>
+              <input class="text-field" id="member-limit" name="memberLimit" type="number" min="2" max="100" placeholder="5" required data-testid="input-member-limit" />
+            </label>
+            <button class="button button-primary" type="submit">Create group</button>
+          </form>
+          <form class="inline-form" data-form="join-party" hidden>
+            <label class="visually-hidden" for="join-code">Invite code</label>
+            <input class="text-field code-input" id="join-code" name="joinCode" minlength="5" maxlength="12" placeholder="INVITE CODE" required data-testid="input-join-code" />
+            <button class="button button-primary" type="submit">Join group</button>
+          </form>
+          <p class="form-error" data-role="group-error" role="alert" hidden></p>
+        </section>
+
+        <div class="section-heading">
+          <h2>Your groups</h2>
+          <span class="small-count" data-role="group-total">0 total</span>
+        </div>
+        <div class="group-list" data-role="group-list">
+          <p class="loading-message">Loading your groups…</p>
+        </div>
+        <p class="privacy-note">Your wishlist is yours until the draw. You’ll only see the person you’re shopping for.</p>
+      </section>
+    </template>
+
+    <template id="empty-groups-template">
+      <section class="empty-state">
+        <span class="empty-mark" aria-hidden="true">LS</span>
+        <h2 class="serif-heading">It starts with your people.</h2>
+        <p class="muted">Create a group for your crew, or join one with an invite code. We’ll keep the surprises safe.</p>
+        <div class="button-row">
+          <button class="button button-primary" type="button" data-action="open-create">Create a group</button>
+          <button class="button button-secondary" type="button" data-action="open-join">Join a group</button>
+        </div>
+      </section>
+    </template>
+
+    <template id="group-card-template">
+      <a class="group-card" data-app-route data-role="party-link">
+        <span class="group-mark" aria-hidden="true">LS</span>
+        <span class="group-copy">
+          <span class="group-title-row">
+            <strong class="group-name" data-role="group-name"></strong>
+            <span class="role-chip" data-role="organizer-chip" hidden>Organizer</span>
+          </span>
+          <span class="muted group-meta" data-role="group-meta"></span>
+        </span>
+        <span class="group-status" data-role="group-status"></span>
+        <span class="group-arrow" aria-hidden="true">→</span>
+      </a>
+    </template>
+
+    <template id="party-template">
+      <section class="party-view">
+        <a class="back-link" href="/" data-app-route="/">← All groups</a>
+        <div class="party-heading">
+          <div>
+            <div class="chip-row">
+              <span class="role-chip" data-role="party-role"></span>
+              <span class="status-chip" data-role="draw-status"></span>
+            </div>
+            <h1 class="serif-heading party-title" data-role="party-name"></h1>
+            <p class="muted" data-role="party-subtitle"></p>
+          </div>
+          <button class="invite-code" type="button" data-action="copy-code" data-testid="button-copy-code">
+            <span><span class="invite-label">Invite code</span><strong class="code-value" data-role="invite-code"></strong></span>
+            <span aria-hidden="true">Copy</span>
+          </button>
+        </div>
+
+        <div class="winter-art-slot winter-art-party" data-role="winter-art"></div>
+
+        <div class="party-grid">
+          <section class="panel guest-panel">
+            <div class="panel-title-row">
+              <div>
+                <h2 class="serif-heading">The guest list</h2>
+                <p class="muted">Gift tickets stay private. Always.</p>
+              </div>
+              <span class="small-count" data-role="member-count">0</span>
+            </div>
+            <ul class="member-list" data-role="member-list"></ul>
+            <div class="readiness-box">
+              <div class="readiness-heading">
+                <strong>Tickets submitted</strong>
+                <span class="small-count" data-role="readiness-count">0/0</span>
+              </div>
+              <div class="progress-track"><span data-role="progress-fill"></span></div>
+              <p class="muted">Everyone needs to submit a ticket with three gift ideas. At least two people must join before the draw.</p>
+            </div>
+          </section>
+
+          <section class="panel ticket-panel">
+            <div data-role="ticket-editor">
+              <div class="panel-title-row">
+                <div>
+                  <p class="eyebrow">Your ticket · private</p>
+                  <h2 class="serif-heading">Three good ideas.</h2>
+                  <p class="muted">Add three gift ideas. Links are optional.</p>
+                </div>
+                <span class="ticket-stamp" aria-hidden="true">3</span>
+              </div>
+              <form class="ticket-form" data-form="wishlist">
+                <fieldset class="wishlist-fieldset">
+                  <legend class="visually-hidden">Your three gift ideas</legend>
+                  <label class="idea-card">
+                    <span class="idea-number">01</span>
+                    <span class="idea-fields">
+                      <span class="visually-hidden">Gift idea one</span>
+                      <input class="idea-title" name="title1" maxlength="120" placeholder="Something cozy" required data-testid="input-wishlist-title-1" />
+                      <span class="visually-hidden">Optional link for gift idea one</span>
+                      <input class="idea-url" name="url1" type="url" maxlength="2048" placeholder="Add a link, if you like" data-testid="input-wishlist-url-1" />
+                    </span>
+                  </label>
+                  <label class="idea-card">
+                    <span class="idea-number">02</span>
+                    <span class="idea-fields">
+                      <span class="visually-hidden">Gift idea two</span>
+                      <input class="idea-title" name="title2" maxlength="120" placeholder="A small delight" required data-testid="input-wishlist-title-2" />
+                      <span class="visually-hidden">Optional link for gift idea two</span>
+                      <input class="idea-url" name="url2" type="url" maxlength="2048" placeholder="Add a link, if you like" data-testid="input-wishlist-url-2" />
+                    </span>
+                  </label>
+                  <label class="idea-card">
+                    <span class="idea-number">03</span>
+                    <span class="idea-fields">
+                      <span class="visually-hidden">Gift idea three</span>
+                      <input class="idea-title" name="title3" maxlength="120" placeholder="The thing I keep mentioning" required data-testid="input-wishlist-title-3" />
+                      <span class="visually-hidden">Optional link for gift idea three</span>
+                      <input class="idea-url" name="url3" type="url" maxlength="2048" placeholder="Add a link, if you like" data-testid="input-wishlist-url-3" />
+                    </span>
+                  </label>
+                </fieldset>
+                <div class="ticket-submit-row">
+                  <p class="muted ticket-status" data-role="ticket-status">Not submitted yet</p>
+                  <button class="button button-primary" type="submit" data-testid="button-submit-ticket">Submit my ticket</button>
+                </div>
+              </form>
+              <p class="form-error" data-role="ticket-error" role="alert" hidden></p>
+              <p class="success-message" data-role="ticket-notice" role="status" hidden></p>
+              <div class="draw-panel" data-role="draw-panel" hidden>
+                <h3>When everyone’s ready</h3>
+                <p class="muted" data-role="draw-help"></p>
+                <button class="button button-primary button-wide" type="button" data-action="draw" data-testid="button-draw-names" disabled>
+                  Draw names
+                </button>
+                <p class="form-error" data-role="draw-error" role="alert" hidden></p>
+              </div>
+              <p class="waiting-note" data-role="waiting-note" hidden>The organizer will draw once every ticket is submitted.</p>
+            </div>
+
+            <section class="recipient-panel" data-role="recipient-panel" hidden>
+              <p class="eyebrow">Just for you</p>
+              <h2 class="serif-heading">You’re shopping for <em data-role="recipient-name"></em>.</h2>
+              <p class="muted">Keep it under wraps. Here are the clues they left for you.</p>
+              <ul class="recipient-list" data-role="recipient-list"></ul>
+              <p class="privacy-note">Your assignment and these gift ideas are private.</p>
+            </section>
+          </section>
+        </div>
+      </section>
+    </template>
+
+    <template id="member-row-template">
+      <li class="member-row" data-testid="member-row">
+        <span class="member-avatar" data-role="member-initial"></span>
+        <span class="member-copy">
+          <strong data-role="member-name"></strong>
+          <span class="muted" data-role="member-ticket-status"></span>
+        </span>
+        <span class="member-check" data-role="member-check" aria-hidden="true"></span>
+      </li>
+    </template>
+
+    <template id="recipient-item-template">
+      <li class="recipient-item" data-testid="recipient-item">
+        <span class="idea-number" data-role="recipient-number"></span>
+        <span>
+          <strong data-role="recipient-title"></strong>
+          <a class="gift-link" data-role="recipient-url" target="_blank" rel="noopener noreferrer" hidden>Open gift link →</a>
+        </span>
+      </li>
+    </template>
+
+    <template id="error-template">
+      <section class="error-state">
+        <h1 class="serif-heading">We couldn’t open this group.</h1>
+        <p class="muted" data-role="page-error"></p>
+        <a class="button button-secondary" href="/" data-app-route="/">Back to your groups</a>
+      </section>
+    </template>
+
+    <script>
+const app = document.querySelector("#app");
+const accountActions = document.querySelector("#account-actions");
+const appBase = document.querySelector('meta[name="app-base"]')?.content?.replace(/\/$/, "") ?? "";
+
+const state = {
+  participant: null,
+  authMode: "signup",
+  route: getLocalPath(),
+  pendingPath: null,
+  notice: "",
+  board: null,
+  panel: null,
+  renderVersion: 0,
+};
+
+function getLocalPath() {
+  let pathname = window.location.pathname;
+  if (appBase && pathname.startsWith(appBase)) {
+    pathname = pathname.slice(appBase.length);
+  }
+  return pathname || "/";
+}
+
+function routeUrl(path) {
+  const suffix = path === "/" ? "/" : path;
+  return `${appBase}${suffix}` || "/";
+}
+
+function cloneTemplate(id) {
+  const template = document.getElementById(id);
+  if (!template) throw new Error(`Missing HTML template: ${id}`);
+  return template.content.cloneNode(true);
+}
+
+function mountWinterScenes() {
+  for (const slot of app.querySelectorAll('[data-role="winter-art"]')) {
+    slot.replaceChildren(cloneTemplate("winter-scene-template"));
+  }
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(`/api${path}`, {
+    credentials: "same-origin",
+    ...options,
+    headers: {
+      ...(options.body ? { "content-type": "application/json" } : {}),
+      ...options.headers,
+    },
+    ...(options.body ? { body: JSON.stringify(options.body) } : {}),
+  });
+
+  const text = await response.text();
+  let data = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = { error: text };
+    }
+  }
+
+  if (!response.ok) {
+    const message = typeof data?.error === "string"
+      ? data.error
+      : `The request did not work (${response.status}).`;
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+
+function updateAccountActions() {
+  accountActions.replaceChildren();
+  if (!state.participant) return;
+
+  const identity = document.createElement("span");
+  identity.className = "account-name";
+  identity.textContent = `playing as ${state.participant.username}`;
+
+  const signOut = document.createElement("button");
+  signOut.className = "button button-secondary button-small";
+  signOut.type = "button";
+  signOut.dataset.action = "sign-out";
+  signOut.textContent = "Sign out";
+  signOut.setAttribute("data-testid", "button-sign-out");
+
+  accountActions.append(identity, signOut);
+}
+
+function showAuthError(message) {
+  const error = app.querySelector('[data-role="auth-error"]');
+  if (!error) return;
+  error.textContent = message;
+  error.hidden = false;
+}
+
+function renderAuth() {
+  updateAccountActions();
+  state.board = null;
+  app.replaceChildren(cloneTemplate("auth-template"));
+  mountWinterScenes();
+  const form = app.querySelector('[data-form="auth"]');
+  const password = form.elements.password;
+  const heading = app.querySelector("#auth-heading");
+  const description = app.querySelector('[data-role="auth-description"]');
+  const warning = app.querySelector('[data-role="password-warning"]');
+  const submit = app.querySelector('[data-testid="button-auth-submit"]');
+  const tabs = [...app.querySelectorAll('[data-action="auth-mode"]')];
+
+  heading.textContent = state.authMode === "signup" ? "Come on in." : "Welcome back.";
+  description.textContent = state.authMode === "signup"
+    ? "Pick a username and get your group started."
+    : "Your people and plans are right here.";
+  warning.hidden = state.authMode !== "signup";
+  password.autocomplete = state.authMode === "signup" ? "new-password" : "current-password";
+  submit.textContent = state.authMode === "signup" ? "Create my account" : "Sign in";
+  tabs.forEach((tab) => {
+    const selected = tab.dataset.mode === state.authMode;
+    tab.classList.toggle("is-selected", selected);
+    tab.setAttribute("aria-pressed", String(selected));
+  });
+}
+
+function showPageError(message) {
+  app.replaceChildren(cloneTemplate("error-template"));
+  app.querySelector('[data-role="page-error"]').textContent = message;
+}
+
+function renderLoading(message) {
+  const paragraph = document.createElement("p");
+  paragraph.className = "loading-message";
+  paragraph.textContent = message;
+  app.replaceChildren(paragraph);
+}
+
+function navigate(path, { replace = false } = {}) {
+  state.route = path || "/";
+  const url = routeUrl(state.route);
+  if (replace) window.history.replaceState({}, "", url);
+  else window.history.pushState({}, "", url);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  void renderRoute();
+}
+
+async function renderRoute() {
+  const version = ++state.renderVersion;
+  updateAccountActions();
+
+  if (!state.participant) {
+    renderAuth();
+    return;
+  }
+
+  const match = state.route.match(/^\/party\/([0-9a-f-]+)\/?$/i);
+  if (match) {
+    await renderParty(match[1], version);
+    return;
+  }
+  if (state.route === "/" || state.route === "") {
+    await renderDashboard(version);
+    return;
+  }
+  showPageError("That page does not exist.");
+}
+
+async function renderDashboard(version) {
+  const view = cloneTemplate("dashboard-template");
+  app.replaceChildren(view);
+  mountWinterScenes();
+  app.querySelector('[data-role="greeting"]').textContent = `Hi, ${state.participant.username}.`;
+
+  try {
+    const parties = await api("/parties");
+    if (version !== state.renderVersion) return;
+
+    const list = app.querySelector('[data-role="group-list"]');
+    app.querySelector('[data-role="group-total"]').textContent =
+      `${parties.length} ${parties.length === 1 ? "group" : "groups"}`;
+    list.replaceChildren();
+
+    if (parties.length === 0) {
+      list.append(cloneTemplate("empty-groups-template"));
+      return;
+    }
+
+    for (const party of parties) {
+      const card = cloneTemplate("group-card-template");
+      const link = card.querySelector('[data-role="party-link"]');
+      link.href = routeUrl(`/party/${party.id}`);
+      link.dataset.appRoute = "";
+      link.dataset.testid = `link-party-${party.id}`;
+      card.querySelector('[data-role="group-name"]').textContent = party.name;
+      card.querySelector('[data-role="organizer-chip"]').hidden = !party.isOrganizer;
+
+      const limitText = party.memberLimit === null
+        ? `${party.memberCount} joined`
+        : `${party.memberCount}/${party.memberLimit} members`;
+      const ticketTotal = party.memberLimit ?? party.memberCount;
+      card.querySelector('[data-role="group-meta"]').textContent =
+        `${limitText} · ${party.readyCount}/${ticketTotal} tickets submitted`;
+      const status = card.querySelector('[data-role="group-status"]');
+      status.textContent = party.status === "drawn" ? "Draw complete" : "Getting ready";
+      status.classList.toggle("is-drawn", party.status === "drawn");
+      list.append(card);
+    }
+  } catch (error) {
+    if (version !== state.renderVersion) return;
+    const list = app.querySelector('[data-role="group-list"]');
+    list.replaceChildren();
+    const message = document.createElement("p");
+    message.className = "form-error";
+    message.textContent = readableError(error, "Your groups could not be loaded.");
+    list.append(message);
+  }
+}
+
+function readableError(error, fallback) {
+  return error instanceof Error && error.message ? error.message : fallback;
+}
+
+async function renderParty(partyId, version) {
+  renderLoading("Opening your group…");
+  try {
+    const board = await api(`/parties/${encodeURIComponent(partyId)}/board`);
+    if (version !== state.renderVersion) return;
+    state.board = board;
+    renderPartyBoard(board);
+  } catch (error) {
+    if (version !== state.renderVersion) return;
+    if (error?.status === 401) {
+      state.participant = null;
+      state.pendingPath = state.route;
+      renderAuth();
+      return;
+    }
+    showPageError(readableError(error, "This group could not be opened."));
+  }
+}
+
+function renderPartyBoard(board) {
+  updateAccountActions();
+  const view = cloneTemplate("party-template");
+  app.replaceChildren(view);
+
+  const { party, members, myWishlist, giftRecipient } = board;
+  const drawn = party.status === "drawn";
+  mountWinterScenes();
+  const expectedMembers = party.memberLimit ?? party.memberCount;
+  const everyoneJoined = party.memberLimit === null || party.memberCount === party.memberLimit;
+  const everyoneSubmitted =
+    everyoneJoined &&
+    party.memberCount >= 2 &&
+    party.readyCount === party.memberCount &&
+    (party.memberLimit === null || party.readyCount === party.memberLimit);
+
+  app.querySelector('[data-role="party-role"]').textContent =
+    party.isOrganizer ? "You’re organizing" : "You’re in the mix";
+  const status = app.querySelector('[data-role="draw-status"]');
+  status.textContent = drawn ? "Draw complete" : "Before the draw";
+  status.classList.toggle("is-drawn", drawn);
+  app.querySelector('[data-role="party-name"]').textContent = party.name;
+  app.querySelector('[data-role="party-subtitle"]').textContent = drawn
+    ? "The secret is safely yours to keep."
+    : "Submit your gift ticket. The draw unlocks when the group is ready.";
+
+  const inviteButton = app.querySelector('[data-action="copy-code"]');
+  inviteButton.hidden = drawn;
+  app.querySelector('[data-role="invite-code"]').textContent = party.joinCode;
+  inviteButton.dataset.code = party.joinCode;
+
+  const joinedText = party.memberLimit === null
+    ? `${party.memberCount} joined`
+    : `${party.memberCount}/${party.memberLimit} joined`;
+  app.querySelector('[data-role="member-count"]').textContent = joinedText;
+  const readyCount = party.memberLimit === null
+    ? party.memberCount
+    : party.memberLimit;
+  app.querySelector('[data-role="readiness-count"]').textContent =
+    `${party.readyCount}/${readyCount} tickets`;
+  app.querySelector('[data-role="progress-fill"]').style.width =
+    `${readyCount ? Math.min(100, party.readyCount / readyCount * 100) : 0}%`;
+
+  const memberList = app.querySelector('[data-role="member-list"]');
+  for (const member of members) {
+    const row = cloneTemplate("member-row-template");
+    row.querySelector('[data-testid="member-row"]').dataset.testid =
+      `member-row-${member.id}`;
+    row.querySelector('[data-role="member-initial"]').textContent =
+      member.username.slice(0, 1).toUpperCase();
+    row.querySelector('[data-role="member-name"]').textContent =
+      `${member.username}${member.isMe ? " (you)" : ""}`;
+    const submitted = member.wishlistCount === 3;
+    row.querySelector('[data-role="member-ticket-status"]').textContent =
+      submitted ? "Ticket submitted" : "Ticket not submitted";
+    const check = row.querySelector('[data-role="member-check"]');
+    check.textContent = submitted ? "✓" : "·";
+    check.classList.toggle("is-ready", submitted);
+    memberList.append(row);
+  }
+
+  const editor = app.querySelector('[data-role="ticket-editor"]');
+  const recipientPanel = app.querySelector('[data-role="recipient-panel"]');
+  editor.hidden = drawn;
+  recipientPanel.hidden = !drawn;
+
+  if (!drawn) {
+    const ticketForm = app.querySelector('[data-form="wishlist"]');
+    for (let index = 0; index < 3; index += 1) {
+      const idea = myWishlist.find((item) => item.position === index) ?? myWishlist[index];
+      if (!idea) continue;
+      ticketForm.elements[`title${index + 1}`].value = idea.title;
+      ticketForm.elements[`url${index + 1}`].value = idea.url ?? "";
+    }
+
+    const ticketSubmitted = myWishlist.length === 3;
+    app.querySelector('[data-role="ticket-status"]').textContent =
+      ticketSubmitted ? "Submitted · you can update it until the draw" : "Not submitted yet";
+    app.querySelector('[data-testid="button-submit-ticket"]').textContent =
+      ticketSubmitted ? "Update my ticket" : "Submit my ticket";
+    app.querySelector('[data-role="draw-panel"]').hidden = !party.isOrganizer;
+    app.querySelector('[data-role="waiting-note"]').hidden = party.isOrganizer;
+
+    if (party.isOrganizer) {
+      const drawHelp = app.querySelector('[data-role="draw-help"]');
+      if (party.memberLimit !== null && party.memberCount < party.memberLimit) {
+        drawHelp.textContent =
+          `Invite ${party.memberLimit - party.memberCount} more ${party.memberLimit - party.memberCount === 1 ? "person" : "people"} to fill the group.`;
+      } else if (!everyoneSubmitted) {
+        drawHelp.textContent =
+          `${party.readyCount} of ${expectedMembers} tickets submitted. Everyone must submit three gift ideas first.`;
+      } else {
+        drawHelp.textContent =
+          `All ${expectedMembers} members joined and submitted their ticket. The draw is ready.`;
+      }
+
+      const drawButton = app.querySelector('[data-action="draw"]');
+      drawButton.disabled = !everyoneSubmitted;
+      app.querySelector('[data-role="draw-error"]').hidden = true;
+    }
+
+    const notice = app.querySelector('[data-role="ticket-notice"]');
+    if (state.notice) {
+      notice.textContent = state.notice;
+      notice.hidden = false;
+      state.notice = "";
+    }
+  } else if (giftRecipient) {
+    app.querySelector('[data-role="recipient-name"]').textContent = giftRecipient.username;
+    const recipientList = app.querySelector('[data-role="recipient-list"]');
+    giftRecipient.wishlist.forEach((item, index) => {
+      const row = cloneTemplate("recipient-item-template");
+      row.querySelector('[data-testid="recipient-item"]').dataset.testid =
+        `recipient-idea-${item.id}`;
+      row.querySelector('[data-role="recipient-number"]').textContent =
+        `0${index + 1}`;
+      row.querySelector('[data-role="recipient-title"]').textContent = item.title;
+      const link = row.querySelector('[data-role="recipient-url"]');
+      const safeUrl = getSafeHttpUrl(item.url);
+      if (safeUrl) {
+        link.href = safeUrl;
+        link.hidden = false;
+      }
+      recipientList.append(row);
+    });
+  } else {
+    app.querySelector('[data-role="recipient-name"]').textContent = "your person";
+  }
+}
+
+function getSafeHttpUrl(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+async function submitAuth(form) {
+  const button = form.querySelector('[type="submit"]');
+  const username = form.elements.username.value.trim();
+  const password = form.elements.password.value;
+  button.disabled = true;
+  button.textContent = state.authMode === "signup" ? "Creating account…" : "Signing in…";
+
+  try {
+    const participant = await api(
+      state.authMode === "signup" ? "/auth/signup" : "/auth/login",
+      {
+        method: "POST",
+        body: { username, password },
+      },
+    );
+    state.participant = participant;
+    const destination = state.pendingPath || "/";
+    state.pendingPath = null;
+    state.route = destination;
+    navigate(destination, { replace: true });
+  } catch (error) {
+    showAuthError(readableError(error, "That did not work. Please try again."));
+    button.disabled = false;
+    button.textContent = state.authMode === "signup" ? "Create my account" : "Sign in";
+  }
+}
+
+function openGroupPanel(kind) {
+  const panel = app.querySelector('[data-role="group-panel"]');
+  if (!panel) return;
+  panel.hidden = false;
+  state.panel = kind;
+
+  const createForm = app.querySelector('[data-form="create-party"]');
+  const joinForm = app.querySelector('[data-form="join-party"]');
+  const isCreate = kind === "create";
+  createForm.hidden = !isCreate;
+  joinForm.hidden = isCreate;
+  app.querySelector('[data-role="panel-title"]').textContent =
+    isCreate ? "Start your little tradition" : "Got an invite code?";
+  app.querySelector('[data-role="panel-description"]').textContent =
+    isCreate
+      ? "Choose the total group size, including you, then invite everyone with the code."
+      : "Enter the code your organizer sent you.";
+  app.querySelector('[data-role="group-error"]').hidden = true;
+  const focusTarget = isCreate
+    ? createForm.elements.name
+    : joinForm.elements.joinCode;
+  focusTarget.focus();
+}
+
+async function submitCreateParty(form) {
+  const button = form.querySelector('[type="submit"]');
+  const error = app.querySelector('[data-role="group-error"]');
+  error.hidden = true;
+  button.disabled = true;
+  button.textContent = "Creating…";
+  try {
+    const party = await api("/parties", {
+      method: "POST",
+      body: {
+        name: form.elements.name.value.trim(),
+        memberLimit: Number(form.elements.memberLimit.value),
+      },
+    });
+    navigate(`/party/${party.id}`);
+  } catch (requestError) {
+    error.textContent = readableError(requestError, "The group could not be created.");
+    error.hidden = false;
+    button.disabled = false;
+    button.textContent = "Create group";
+  }
+}
+
+async function submitJoinParty(form) {
+  const button = form.querySelector('[type="submit"]');
+  const error = app.querySelector('[data-role="group-error"]');
+  error.hidden = true;
+  button.disabled = true;
+  button.textContent = "Joining…";
+  try {
+    const party = await api("/parties/join", {
+      method: "POST",
+      body: { joinCode: form.elements.joinCode.value.trim().toUpperCase() },
+    });
+    navigate(`/party/${party.id}`);
+  } catch (requestError) {
+    error.textContent = readableError(requestError, "The group could not be joined.");
+    error.hidden = false;
+    button.disabled = false;
+    button.textContent = "Join group";
+  }
+}
+
+async function submitWishlist(form) {
+  const partyId = state.route.match(/^\/party\/([0-9a-f-]+)\/?$/i)?.[1];
+  if (!partyId) return;
+
+  const error = app.querySelector('[data-role="ticket-error"]');
+  const notice = app.querySelector('[data-role="ticket-notice"]');
+  const button = form.querySelector('[type="submit"]');
+  const items = [1, 2, 3].map((index) => ({
+    title: form.elements[`title${index}`].value.trim(),
+    url: form.elements[`url${index}`].value.trim(),
+  }));
+
+  for (const item of items) {
+    if (!item.title) {
+      form.reportValidity();
+      return;
+    }
+    if (item.url && !getSafeHttpUrl(item.url)) {
+      error.textContent = "Gift links need to start with http:// or https://.";
+      error.hidden = false;
+      return;
+    }
+  }
+
+  error.hidden = true;
+  notice.hidden = true;
+  button.disabled = true;
+  button.textContent = "Submitting ticket…";
+  try {
+    await api(`/parties/${encodeURIComponent(partyId)}/wishlist`, {
+      method: "PUT",
+      body: {
+        items: items.map((item) => ({
+          title: item.title,
+          url: item.url || null,
+        })),
+      },
+    });
+    state.notice = "Ticket submitted. The organizer can draw once the full group has submitted.";
+    await renderRoute();
+  } catch (requestError) {
+    error.textContent = readableError(requestError, "Your ticket could not be submitted.");
+    error.hidden = false;
+    button.disabled = false;
+    button.textContent = "Submit my ticket";
+  }
+}
+
+async function drawNames(button) {
+  const partyId = state.route.match(/^\/party\/([0-9a-f-]+)\/?$/i)?.[1];
+  if (!partyId || !state.board) return;
+  const { party } = state.board;
+  const allReady =
+    party.memberCount >= 2 &&
+    party.readyCount === party.memberCount &&
+    (party.memberLimit === null || party.memberCount === party.memberLimit);
+  if (!allReady) return;
+  if (!window.confirm("Draw names now? This group’s draw can only happen once.")) return;
+
+  const error = app.querySelector('[data-role="draw-error"]');
+  button.disabled = true;
+  button.textContent = "Drawing names…";
+  error.hidden = true;
+  try {
+    await api(`/parties/${encodeURIComponent(partyId)}/draw`, { method: "POST" });
+    state.notice = "Names are drawn. Your private assignment is ready.";
+    await renderRoute();
+  } catch (requestError) {
+    error.textContent = readableError(requestError, "The draw could not be completed.");
+    error.hidden = false;
+    button.disabled = false;
+    button.textContent = "Draw names";
+  }
+}
+
+document.addEventListener("click", async (event) => {
+  const routeLink = event.target.closest("a[data-app-route]");
+  if (routeLink && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    navigate(routeLink.getAttribute("href")?.startsWith("/") ? getLocalDestination(routeLink.getAttribute("href")) : "/");
+    return;
+  }
+
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+
+  switch (button.dataset.action) {
+    case "auth-mode":
+      state.authMode = button.dataset.mode === "login" ? "login" : "signup";
+      renderAuth();
+      break;
+    case "sign-out":
+      button.disabled = true;
+      let signOutError = null;
+      try {
+        await api("/auth/logout", { method: "POST" });
+      } catch (error) {
+        signOutError = error;
+      } finally {
+        state.participant = null;
+        state.route = "/";
+        state.pendingPath = null;
+        navigate("/", { replace: true });
+      }
+      if (signOutError) {
+        showAuthError(readableError(signOutError, "Could not end your session."));
+      }
+      break;
+    case "open-create":
+      openGroupPanel("create");
+      break;
+    case "open-join":
+      openGroupPanel("join");
+      break;
+    case "close-panel": {
+      const panel = app.querySelector('[data-role="group-panel"]');
+      if (panel) panel.hidden = true;
+      break;
+    }
+    case "copy-code":
+      try {
+        await navigator.clipboard.writeText(button.dataset.code || "");
+        button.lastElementChild.textContent = "Copied";
+        window.setTimeout(() => {
+          if (button.lastElementChild) button.lastElementChild.textContent = "Copy";
+        }, 1400);
+      } catch {
+        button.lastElementChild.textContent = `Code: ${button.dataset.code}`;
+      }
+      break;
+    case "draw":
+      await drawNames(button);
+      break;
+    default:
+      break;
+  }
+});
+
+function getLocalDestination(fullPath) {
+  if (!appBase || !fullPath.startsWith(appBase)) return fullPath;
+  return fullPath.slice(appBase.length) || "/";
+}
+
+document.addEventListener("submit", async (event) => {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement)) return;
+  event.preventDefault();
+
+  switch (form.dataset.form) {
+    case "auth":
+      await submitAuth(form);
+      break;
+    case "create-party":
+      await submitCreateParty(form);
+      break;
+    case "join-party":
+      await submitJoinParty(form);
+      break;
+    case "wishlist":
+      await submitWishlist(form);
+      break;
+    default:
+      break;
+  }
+});
+
+window.addEventListener("popstate", () => {
+  state.route = getLocalPath();
+  void renderRoute();
+});
+
+async function start() {
+  try {
+    const result = await api("/auth/me");
+    state.participant = result.participant;
+    if (!state.participant && state.route.startsWith("/party/")) {
+      state.pendingPath = state.route;
+    }
+    await renderRoute();
+  } catch (error) {
+    renderAuth();
+    showAuthError(readableError(error, "Could not check your sign-in. Please refresh."));
+  }
+}
+
+void start();
+    </script>
+  </body>
+</html>
