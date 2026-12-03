@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import app from "../src/app";
+import app from "../src/app.js";   // ← added .js
 
 // Vercel rewrites all /api/* requests here and carries the original path in
 // the __path query parameter so one function can serve the complete API.
