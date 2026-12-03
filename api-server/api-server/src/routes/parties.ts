@@ -6,7 +6,7 @@ import {
   currentParticipant,
   requireParticipant,
   type Participant,
-} from "../middleware/auth";
+} from "../middleware/auth.js";
 
 const router: IRouter = Router();
 const UUID_PATTERN =

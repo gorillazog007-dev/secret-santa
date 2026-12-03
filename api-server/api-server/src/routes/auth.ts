@@ -16,7 +16,7 @@ import {
   SESSION_COOKIE,
   SESSION_MAX_AGE_MS,
   setSessionCookie,
-} from "../middleware/auth";
+} from "../middleware/auth.js";
 
 const router: IRouter = Router();
 const scryptAsync = promisify(scrypt);
