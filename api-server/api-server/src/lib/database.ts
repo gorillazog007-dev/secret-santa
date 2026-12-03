@@ -1,5 +1,5 @@
 import { Pool } from "@neondatabase/serverless";
-import { HttpError } from "./errors";
+import { HttpError } from "./errors.js";
 
 let pool: Pool | undefined;
 

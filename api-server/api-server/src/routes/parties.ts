@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import { Router, type IRouter } from "express";
-import { getPool } from "../lib/database";
-import { HttpError } from "../lib/errors";
+import { getPool } from "../lib/database.js";
+import { HttpError } from "../lib/errors.js";
 import {
   currentParticipant,
   requireParticipant,

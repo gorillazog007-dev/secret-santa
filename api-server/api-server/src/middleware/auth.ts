@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { RequestHandler, Response } from "express";
-import { getPool } from "../lib/database";
+import { getPool } from "../lib/database.js";
 
 export const SESSION_COOKIE = "little_secret_session";
 export const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;

@@ -7,8 +7,8 @@ import {
 } from "node:crypto";
 import { promisify } from "node:util";
 import { Router, type IRouter } from "express";
-import { getPool } from "../lib/database";
-import { HttpError } from "../lib/errors";
+import { getPool } from "../lib/database.js";
+import { HttpError } from "../lib/errors.js";
 import {
   clearSessionCookie,
   findSessionParticipant,
